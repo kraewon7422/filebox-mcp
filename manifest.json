@@ -1,0 +1,67 @@
+{
+  "manifest_version": "0.3",
+  "name": "filebox-mcp",
+  "display_name": "Filebox (파일상자)",
+  "version": "0.1.0",
+  "description": "Open archives (ZIP, 7Z, RAR, ALZ, EGG), turn HWP and Office files into PDF, PDF tools, Korean and English OCR, redaction, images and video. Files stay on your computer.",
+  "long_description": "Filebox runs its file tools in a headless browser on your computer, so files are never uploaded. It opens Korean archive formats (ALZ, EGG) and fixes broken Korean file names, converts HWP/HWPX and Word/Excel/PowerPoint to PDF, merges, splits, compresses, locks and unlocks PDFs, reads text from scans (Korean and English OCR), removes personal data from PDFs for real (not just a black box), converts images (HEIC included) and video.\n\nIt uses Chrome or Edge if one is installed; otherwise it downloads a headless Chrome for Testing once (about 100 MB). The first use of each engine downloads it once as well.",
+  "author": {
+    "name": "kraewon7422",
+    "url": "https://github.com/kraewon7422"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kraewon7422/filebox-mcp.git"
+  },
+  "homepage": "https://kraewon7422.github.io/filebox/",
+  "documentation": "https://github.com/kraewon7422/filebox-mcp#readme",
+  "support": "https://github.com/kraewon7422/filebox-mcp/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "mcp-server.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/mcp-server.mjs"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "filebox_tools",
+      "description": "Lists the file tools (or those that take the given files), with their settings"
+    },
+    {
+      "name": "filebox_inspect",
+      "description": "What each file really is by its content: type, pages or entries, warnings such as a wrong extension or GPS location"
+    },
+    {
+      "name": "filebox_run",
+      "description": "Runs one tool on local files and saves the results next to them (or in out_dir); text results come back in the answer"
+    }
+  ],
+  "keywords": [
+    "hwp",
+    "pdf",
+    "ocr",
+    "archive",
+    "alz",
+    "egg",
+    "office",
+    "korean",
+    "redaction",
+    "converter"
+  ],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=22.12.0"
+    }
+  }
+}

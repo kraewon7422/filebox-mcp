@@ -1,0 +1,76 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1" # weekly: the app it drives is a live site
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.os }} · node ${{ matrix.node }}${{ matrix.download && ' · no Chrome' || '' }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, node: 22.12 }
+          - { os: windows-latest, node: 24 }
+          - { os: macos-latest, node: 22 }
+          - { os: ubuntu-latest, node: 22, download: true } # as on a server with no browser installed
+    env:
+      FILEBOX_DOWNLOAD_BROWSER: ${{ matrix.download && '1' || '' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm test
+
+  package:
+    name: installed from the packed package
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Pack and install in an empty folder
+        run: |
+          npm pack
+          mkdir ../try && cd ../try
+          npm init -y > /dev/null
+          npm install ../filebox-mcp/filebox-mcp-*.tgz
+      - name: Use the installed commands
+        working-directory: ../try
+        run: |
+          npx filebox --version
+          npx filebox tools --lang en | head -5
+          npx filebox info ../filebox-mcp/fixtures/notes.hwpx --lang en
+          npx filebox hwp-to-pdf ../filebox-mcp/fixtures/notes.hwpx -o out
+          test "$(head -c 5 out/notes.pdf)" = "%PDF-"
+      - name: The MCP server answers over stdio, started as clients start it (npx filebox-mcp)
+        working-directory: ../try
+        run: |
+          cat > probe.mjs <<'JS'
+          import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+          import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+          const c = new Client({ name: 'ci', version: '1' });
+          await c.connect(new StdioClientTransport({ command: 'npx', args: ['filebox-mcp'] }));
+          const names = (await c.listTools()).tools.map(t => t.name);
+          console.log(names);
+          const r = await c.callTool({ name: 'filebox_run', arguments: { tool: 'hwp-to-text', files: [process.argv[2]], settings: { format: 'txt' }, out_dir: 'out' } });
+          const text = r.content.map(x => x.text).join('\n');
+          console.log(text.slice(0, 400));
+          await c.close();
+          if (r.isError || !names.includes('filebox_run') || !text.includes('시험 머리말') && !text.includes('각주')) process.exit(1);
+          JS
+          node probe.mjs "$GITHUB_WORKSPACE/fixtures/notes.hwpx"

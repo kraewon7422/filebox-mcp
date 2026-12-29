@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.kraewon7422/filebox-mcp",
+  "title": "Filebox",
+  "description": "Archives (ZIP/7Z/RAR/ALZ/EGG), HWP and Office to PDF, PDF tools, Korean OCR, redaction. Local.",
+  "version": "0.1.0",
+  "websiteUrl": "https://kraewon7422.github.io/filebox/",
+  "repository": { "url": "https://github.com/kraewon7422/filebox-mcp", "source": "github" },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/kraewon7422/filebox-mcp/releases/download/v0.1.0/filebox-mcp.mcpb",
+      "fileSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

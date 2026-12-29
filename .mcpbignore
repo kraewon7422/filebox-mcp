@@ -1,0 +1,10 @@
+check.mjs
+fixtures/
+server.json
+.github/
+*.tgz
+*.mcpb
+README.ko.md
+CONTINUE.md
+.private/
+.gitignore

@@ -1,0 +1,56 @@
+{
+  "name": "filebox-mcp",
+  "version": "0.1.0",
+  "description": "MCP server and CLI for Filebox: open archives (ZIP, 7Z, RAR, ALZ, EGG), convert HWP and Office files to PDF, PDF tools, Korean and English OCR, redaction of personal data, images, video. Runs in a local headless browser; files are not uploaded.",
+  "mcpName": "io.github.kraewon7422/filebox-mcp",
+  "type": "module",
+  "license": "MIT",
+  "author": "kraewon7422",
+  "homepage": "https://github.com/kraewon7422/filebox-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kraewon7422/filebox-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kraewon7422/filebox-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "hwp",
+    "pdf",
+    "ocr",
+    "archive",
+    "alz",
+    "egg",
+    "office",
+    "korean",
+    "cli"
+  ],
+  "bin": {
+    "filebox-mcp": "mcp-server.mjs",
+    "filebox": "filebox.mjs"
+  },
+  "files": [
+    "filebox.mjs",
+    "mcp-server.mjs",
+    "core.mjs",
+    "mcp.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "test": "node check.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@puppeteer/browsers": "^3.3.3",
+    "puppeteer-core": "^26.3.0",
+    "yauzl": "^3.4.0",
+    "zod": "^4.6.7"
+  }
+}
